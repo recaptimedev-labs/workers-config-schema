@@ -1150,8 +1150,8 @@
                   "items": {
                     "type": "string"
                   },
-                  "description": "Origins that images may be fetched from, in addition to the Worker's own zone, e.g. `\"images.example.com\"`, `\"*.example.com\"` or `\"example.com/images\"`. Don't include the protocol. Use `[\"*\"]` to allow any origin. At most 10 entries.",
-                  "markdownDescription": "Origins that images may be fetched from, in addition to the Worker's own zone,\ne.g. `\"images.example.com\"`, `\"*.example.com\"` or `\"example.com/images\"`.\nDon't include the protocol. Use `[\"*\"]` to allow any origin. At most 10 entries."
+                  "description": "Origins that images may be fetched from, e.g. `\"images.example.com\"`, `\"*.example.com\"` or `\"images.example.com/uploads/\"`, without the protocol. When set, only these origins are allowed; the Worker's own zone isn't implied. Use `[\"*\"]` to allow any origin, which is less secure as anyone can then use this Worker to transform images from any site. At most 10 entries.",
+                  "markdownDescription": "Origins that images may be fetched from, e.g. `\"images.example.com\"`,\n`\"*.example.com\"` or `\"images.example.com/uploads/\"`, without the protocol.\nWhen set, only these origins are allowed; the Worker's own zone isn't implied.\nUse `[\"*\"]` to allow any origin, which is less secure as anyone can then\nuse this Worker to transform images from any site. At most 10 entries."
                 }
               },
               "required": [
@@ -3102,8 +3102,8 @@
                   "items": {
                     "type": "string"
                   },
-                  "description": "Origins that images may be fetched from, in addition to the Worker's own zone, e.g. `\"images.example.com\"`, `\"*.example.com\"` or `\"example.com/images\"`. Don't include the protocol. Use `[\"*\"]` to allow any origin. At most 10 entries.",
-                  "markdownDescription": "Origins that images may be fetched from, in addition to the Worker's own zone,\ne.g. `\"images.example.com\"`, `\"*.example.com\"` or `\"example.com/images\"`.\nDon't include the protocol. Use `[\"*\"]` to allow any origin. At most 10 entries."
+                  "description": "Origins that images may be fetched from, e.g. `\"images.example.com\"`, `\"*.example.com\"` or `\"images.example.com/uploads/\"`, without the protocol. When set, only these origins are allowed; the Worker's own zone isn't implied. Use `[\"*\"]` to allow any origin, which is less secure as anyone can then use this Worker to transform images from any site. At most 10 entries.",
+                  "markdownDescription": "Origins that images may be fetched from, e.g. `\"images.example.com\"`,\n`\"*.example.com\"` or `\"images.example.com/uploads/\"`, without the protocol.\nWhen set, only these origins are allowed; the Worker's own zone isn't implied.\nUse `[\"*\"]` to allow any origin, which is less secure as anyone can then\nuse this Worker to transform images from any site. At most 10 entries."
                 }
               },
               "required": [
@@ -4626,19 +4626,19 @@
       "type": "object",
       "properties": {
         "logpush": {
-          "$ref": "#/definitions/interface-769040647-14884-25493-769040647-0-649912004818536"
+          "$ref": "#/definitions/interface-769040647-14884-25493-769040647-0-651422004818536"
         },
         "observability": {
-          "$ref": "#/definitions/interface-769040647-14884-25493-769040647-0-649912004818536"
+          "$ref": "#/definitions/interface-769040647-14884-25493-769040647-0-651422004818536"
         },
         "limits": {
-          "$ref": "#/definitions/interface-769040647-14884-25493-769040647-0-649912004818536"
+          "$ref": "#/definitions/interface-769040647-14884-25493-769040647-0-651422004818536"
         },
         "placement": {
-          "$ref": "#/definitions/interface-769040647-14884-25493-769040647-0-649912004818536"
+          "$ref": "#/definitions/interface-769040647-14884-25493-769040647-0-651422004818536"
         },
         "cache": {
-          "$ref": "#/definitions/interface-769040647-14884-25493-769040647-0-649912004818536"
+          "$ref": "#/definitions/interface-769040647-14884-25493-769040647-0-651422004818536"
         },
         "define": {
           "type": "object",
@@ -6083,7 +6083,7 @@
       "description": "Configuration for Worker Previews.\n\nThis defines the settings used when creating Preview deployments. Previews are branches of your Worker's main instance used to test features during feature development outside of production.\n\nThe `previews` block contains any intentionally divergent configuration intended solely for Previews, including:\n- All non-inheritable properties (environment variables and bindings like KV, D1, R2, etc.)\n- Select inheritable properties: `logpush`, `observability`, `limits`, `placement`, `cache`",
       "markdownDescription": "Configuration for Worker Previews.\n\nThis defines the settings used when creating Preview deployments.\nPreviews are branches of your Worker's main instance used to test features\nduring feature development outside of production.\n\nThe `previews` block contains any intentionally divergent configuration intended solely for Previews, including:\n- All non-inheritable properties (environment variables and bindings like KV, D1, R2, etc.)\n- Select inheritable properties: `logpush`, `observability`, `limits`, `placement`, `cache`"
     },
-    "interface-769040647-14884-25493-769040647-0-649912004818536": {
+    "interface-769040647-14884-25493-769040647-0-651422004818536": {
       "type": "object",
       "properties": {
         "name": {
