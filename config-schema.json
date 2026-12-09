@@ -1187,6 +1187,28 @@
           "markdownDescription": "Binding to Cloudflare Media Transformations\n\nNOTE: This field is not automatically inherited from the top level environment,\nand so must be specified in every named environment.",
           "default": {}
         },
+        "otlp": {
+          "type": "object",
+          "properties": {
+            "binding": {
+              "type": "string",
+              "description": "The binding name used to refer to the OTLP binding in the Worker.",
+              "markdownDescription": "The binding name used to refer to the OTLP binding in the Worker."
+            },
+            "remote": {
+              "type": "boolean",
+              "description": "OTLP has no local simulator. Set to `true` to send traces to Observability during local development.",
+              "markdownDescription": "OTLP has no local simulator. Set to `true` to send traces to Observability during local development."
+            }
+          },
+          "required": [
+            "binding"
+          ],
+          "additionalProperties": false,
+          "description": "Binding that sends OpenTelemetry (OTLP) traces from the Worker to Observability.\n\nNOTE: This field is not automatically inherited from the top level environment, and so must be specified in every named environment.",
+          "markdownDescription": "Binding that sends OpenTelemetry (OTLP) traces from the Worker to Observability.\n\nNOTE: This field is not automatically inherited from the top level environment,\nand so must be specified in every named environment.",
+          "default": {}
+        },
         "stream": {
           "type": "object",
           "properties": {
@@ -3139,6 +3161,28 @@
           "markdownDescription": "Binding to Cloudflare Media Transformations\n\nNOTE: This field is not automatically inherited from the top level environment,\nand so must be specified in every named environment.",
           "default": {}
         },
+        "otlp": {
+          "type": "object",
+          "properties": {
+            "binding": {
+              "type": "string",
+              "description": "The binding name used to refer to the OTLP binding in the Worker.",
+              "markdownDescription": "The binding name used to refer to the OTLP binding in the Worker."
+            },
+            "remote": {
+              "type": "boolean",
+              "description": "OTLP has no local simulator. Set to `true` to send traces to Observability during local development.",
+              "markdownDescription": "OTLP has no local simulator. Set to `true` to send traces to Observability during local development."
+            }
+          },
+          "required": [
+            "binding"
+          ],
+          "additionalProperties": false,
+          "description": "Binding that sends OpenTelemetry (OTLP) traces from the Worker to Observability.\n\nNOTE: This field is not automatically inherited from the top level environment, and so must be specified in every named environment.",
+          "markdownDescription": "Binding that sends OpenTelemetry (OTLP) traces from the Worker to Observability.\n\nNOTE: This field is not automatically inherited from the top level environment,\nand so must be specified in every named environment.",
+          "default": {}
+        },
         "stream": {
           "type": "object",
           "properties": {
@@ -4626,19 +4670,19 @@
       "type": "object",
       "properties": {
         "logpush": {
-          "$ref": "#/definitions/interface-769040647-14884-25557-769040647-0-652062004818536"
+          "$ref": "#/definitions/interface-769040647-14884-25557-769040647-0-657532004818536"
         },
         "observability": {
-          "$ref": "#/definitions/interface-769040647-14884-25557-769040647-0-652062004818536"
+          "$ref": "#/definitions/interface-769040647-14884-25557-769040647-0-657532004818536"
         },
         "limits": {
-          "$ref": "#/definitions/interface-769040647-14884-25557-769040647-0-652062004818536"
+          "$ref": "#/definitions/interface-769040647-14884-25557-769040647-0-657532004818536"
         },
         "placement": {
-          "$ref": "#/definitions/interface-769040647-14884-25557-769040647-0-652062004818536"
+          "$ref": "#/definitions/interface-769040647-14884-25557-769040647-0-657532004818536"
         },
         "cache": {
-          "$ref": "#/definitions/interface-769040647-14884-25557-769040647-0-652062004818536"
+          "$ref": "#/definitions/interface-769040647-14884-25557-769040647-0-657532004818536"
         },
         "define": {
           "type": "object",
@@ -5396,6 +5440,28 @@
           "markdownDescription": "Binding to Cloudflare Media Transformations\n\nNOTE: This field is not automatically inherited from the top level environment,\nand so must be specified in every named environment.",
           "default": {}
         },
+        "otlp": {
+          "type": "object",
+          "properties": {
+            "binding": {
+              "type": "string",
+              "description": "The binding name used to refer to the OTLP binding in the Worker.",
+              "markdownDescription": "The binding name used to refer to the OTLP binding in the Worker."
+            },
+            "remote": {
+              "type": "boolean",
+              "description": "OTLP has no local simulator. Set to `true` to send traces to Observability during local development.",
+              "markdownDescription": "OTLP has no local simulator. Set to `true` to send traces to Observability during local development."
+            }
+          },
+          "required": [
+            "binding"
+          ],
+          "additionalProperties": false,
+          "description": "Binding that sends OpenTelemetry (OTLP) traces from the Worker to Observability.\n\nNOTE: This field is not automatically inherited from the top level environment, and so must be specified in every named environment.",
+          "markdownDescription": "Binding that sends OpenTelemetry (OTLP) traces from the Worker to Observability.\n\nNOTE: This field is not automatically inherited from the top level environment,\nand so must be specified in every named environment.",
+          "default": {}
+        },
         "stream": {
           "type": "object",
           "properties": {
@@ -6083,7 +6149,7 @@
       "description": "Configuration for Worker Previews.\n\nThis defines the settings used when creating Preview deployments. Previews are branches of your Worker's main instance used to test features during feature development outside of production.\n\nThe `previews` block contains any intentionally divergent configuration intended solely for Previews, including:\n- All non-inheritable properties (environment variables and bindings like KV, D1, R2, etc.)\n- Select inheritable properties: `logpush`, `observability`, `limits`, `placement`, `cache`",
       "markdownDescription": "Configuration for Worker Previews.\n\nThis defines the settings used when creating Preview deployments.\nPreviews are branches of your Worker's main instance used to test features\nduring feature development outside of production.\n\nThe `previews` block contains any intentionally divergent configuration intended solely for Previews, including:\n- All non-inheritable properties (environment variables and bindings like KV, D1, R2, etc.)\n- Select inheritable properties: `logpush`, `observability`, `limits`, `placement`, `cache`"
     },
-    "interface-769040647-14884-25557-769040647-0-652062004818536": {
+    "interface-769040647-14884-25557-769040647-0-657532004818536": {
       "type": "object",
       "properties": {
         "name": {
