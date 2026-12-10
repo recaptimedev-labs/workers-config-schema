@@ -1860,6 +1860,15 @@
           "markdownDescription": "Specifies OIDC token bindings. Each one issues short-lived OpenID Connect\ntokens for this Worker's identity, for a single audience.\n\nNOTE: This field is not automatically inherited from the top level environment,\nand so must be specified in every named environment.",
           "default": []
         },
+        "federated_credentials": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/FederatedCredential"
+          },
+          "description": "Specifies federated credential bindings. Each one authenticates the Worker's requests to AWS, Google Cloud, Anthropic or OpenAI with short-lived credentials that the Worker never holds.\n\nNOTE: This field is not automatically inherited from the top level environment, and so must be specified in every named environment.",
+          "markdownDescription": "Specifies federated credential bindings. Each one authenticates the\nWorker's requests to AWS, Google Cloud, Anthropic or OpenAI with\nshort-lived credentials that the Worker never holds.\n\nNOTE: This field is not automatically inherited from the top level environment,\nand so must be specified in every named environment.",
+          "default": []
+        },
         "pages_build_output_dir": {
           "type": "string",
           "description": "The directory of static assets to serve.\n\nThe presence of this field in a Wrangler configuration file indicates a Pages project, and will prompt the handling of the configuration file according to the Pages-specific validation rules.",
@@ -3833,6 +3842,15 @@
           "description": "Specifies OIDC token bindings. Each one issues short-lived OpenID Connect tokens for this Worker's identity, for a single audience.\n\nNOTE: This field is not automatically inherited from the top level environment, and so must be specified in every named environment.",
           "markdownDescription": "Specifies OIDC token bindings. Each one issues short-lived OpenID Connect\ntokens for this Worker's identity, for a single audience.\n\nNOTE: This field is not automatically inherited from the top level environment,\nand so must be specified in every named environment.",
           "default": []
+        },
+        "federated_credentials": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/FederatedCredential"
+          },
+          "description": "Specifies federated credential bindings. Each one authenticates the Worker's requests to AWS, Google Cloud, Anthropic or OpenAI with short-lived credentials that the Worker never holds.\n\nNOTE: This field is not automatically inherited from the top level environment, and so must be specified in every named environment.",
+          "markdownDescription": "Specifies federated credential bindings. Each one authenticates the\nWorker's requests to AWS, Google Cloud, Anthropic or OpenAI with\nshort-lived credentials that the Worker never holds.\n\nNOTE: This field is not automatically inherited from the top level environment,\nand so must be specified in every named environment.",
+          "default": []
         }
       },
       "description": "The raw environment configuration that we read from the config file.\n\nAll the properties are optional, and will be replaced with defaults in the configuration that is used in the rest of the codebase.",
@@ -4670,19 +4688,19 @@
       "type": "object",
       "properties": {
         "logpush": {
-          "$ref": "#/definitions/interface-769040647-14884-25557-769040647-0-657532004818536"
+          "$ref": "#/definitions/interface-769040647-14884-25557-769040647-0-697092004818536"
         },
         "observability": {
-          "$ref": "#/definitions/interface-769040647-14884-25557-769040647-0-657532004818536"
+          "$ref": "#/definitions/interface-769040647-14884-25557-769040647-0-697092004818536"
         },
         "limits": {
-          "$ref": "#/definitions/interface-769040647-14884-25557-769040647-0-657532004818536"
+          "$ref": "#/definitions/interface-769040647-14884-25557-769040647-0-697092004818536"
         },
         "placement": {
-          "$ref": "#/definitions/interface-769040647-14884-25557-769040647-0-657532004818536"
+          "$ref": "#/definitions/interface-769040647-14884-25557-769040647-0-697092004818536"
         },
         "cache": {
-          "$ref": "#/definitions/interface-769040647-14884-25557-769040647-0-657532004818536"
+          "$ref": "#/definitions/interface-769040647-14884-25557-769040647-0-697092004818536"
         },
         "define": {
           "type": "object",
@@ -6113,6 +6131,15 @@
           "markdownDescription": "Specifies OIDC token bindings. Each one issues short-lived OpenID Connect\ntokens for this Worker's identity, for a single audience.\n\nNOTE: This field is not automatically inherited from the top level environment,\nand so must be specified in every named environment.",
           "default": []
         },
+        "federated_credentials": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/FederatedCredential"
+          },
+          "description": "Specifies federated credential bindings. Each one authenticates the Worker's requests to AWS, Google Cloud, Anthropic or OpenAI with short-lived credentials that the Worker never holds.\n\nNOTE: This field is not automatically inherited from the top level environment, and so must be specified in every named environment.",
+          "markdownDescription": "Specifies federated credential bindings. Each one authenticates the\nWorker's requests to AWS, Google Cloud, Anthropic or OpenAI with\nshort-lived credentials that the Worker never holds.\n\nNOTE: This field is not automatically inherited from the top level environment,\nand so must be specified in every named environment.",
+          "default": []
+        },
         "durable_objects": {
           "type": "object",
           "properties": {
@@ -6149,7 +6176,7 @@
       "description": "Configuration for Worker Previews.\n\nThis defines the settings used when creating Preview deployments. Previews are branches of your Worker's main instance used to test features during feature development outside of production.\n\nThe `previews` block contains any intentionally divergent configuration intended solely for Previews, including:\n- All non-inheritable properties (environment variables and bindings like KV, D1, R2, etc.)\n- Select inheritable properties: `logpush`, `observability`, `limits`, `placement`, `cache`",
       "markdownDescription": "Configuration for Worker Previews.\n\nThis defines the settings used when creating Preview deployments.\nPreviews are branches of your Worker's main instance used to test features\nduring feature development outside of production.\n\nThe `previews` block contains any intentionally divergent configuration intended solely for Previews, including:\n- All non-inheritable properties (environment variables and bindings like KV, D1, R2, etc.)\n- Select inheritable properties: `logpush`, `observability`, `limits`, `placement`, `cache`"
     },
-    "interface-769040647-14884-25557-769040647-0-657532004818536": {
+    "interface-769040647-14884-25557-769040647-0-697092004818536": {
       "type": "object",
       "properties": {
         "name": {
@@ -7101,6 +7128,266 @@
         "service"
       ],
       "additionalProperties": false
+    },
+    "FederatedCredential": {
+      "description": "A federated credential binding: one per provider, chosen by `provider`.",
+      "markdownDescription": "A federated credential binding: one per provider, chosen by `provider`.",
+      "type": "object",
+      "properties": {
+        "provider": {
+          "type": "string",
+          "enum": [
+            "aws",
+            "gcp",
+            "anthropic",
+            "openai"
+          ]
+        }
+      },
+      "required": [
+        "provider"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "provider": {
+                "const": "aws"
+              }
+            },
+            "required": [
+              "provider"
+            ]
+          },
+          "then": {
+            "$ref": "#/definitions/AwsFederatedCredential"
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "provider": {
+                "const": "gcp"
+              }
+            },
+            "required": [
+              "provider"
+            ]
+          },
+          "then": {
+            "$ref": "#/definitions/GcpFederatedCredential"
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "provider": {
+                "const": "anthropic"
+              }
+            },
+            "required": [
+              "provider"
+            ]
+          },
+          "then": {
+            "$ref": "#/definitions/AnthropicFederatedCredential"
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "provider": {
+                "const": "openai"
+              }
+            },
+            "required": [
+              "provider"
+            ]
+          },
+          "then": {
+            "$ref": "#/definitions/OpenAiFederatedCredential"
+          }
+        }
+      ]
+    },
+    "AwsFederatedCredential": {
+      "type": "object",
+      "properties": {
+        "binding": {
+          "type": "string",
+          "description": "The binding name used to refer to the federated credential binding in the Worker.",
+          "markdownDescription": "The binding name used to refer to the federated credential binding in the Worker."
+        },
+        "audience": {
+          "type": "string",
+          "description": "The `aud` claim of the OIDC token the binding exchanges. Defaults to the provider's usual audience.",
+          "markdownDescription": "The `aud` claim of the OIDC token the binding exchanges. Defaults to the provider's usual audience."
+        },
+        "provider": {
+          "type": "string",
+          "const": "aws"
+        },
+        "role_arn": {
+          "type": "string",
+          "description": "The IAM role to assume, such as `arn:aws:iam::123456789012:role/orders-worker`.",
+          "markdownDescription": "The IAM role to assume, such as `arn:aws:iam::123456789012:role/orders-worker`."
+        },
+        "region": {
+          "type": "string",
+          "description": "The AWS region of the STS endpoint that the role is assumed in, such as `us-east-1`.",
+          "markdownDescription": "The AWS region of the STS endpoint that the role is assumed in, such as `us-east-1`."
+        }
+      },
+      "required": [
+        "binding",
+        "provider",
+        "region",
+        "role_arn"
+      ],
+      "additionalProperties": false,
+      "description": "Signs requests to AWS with the session of an IAM role.",
+      "markdownDescription": "Signs requests to AWS with the session of an IAM role."
+    },
+    "GcpFederatedCredential": {
+      "type": "object",
+      "properties": {
+        "binding": {
+          "type": "string",
+          "description": "The binding name used to refer to the federated credential binding in the Worker.",
+          "markdownDescription": "The binding name used to refer to the federated credential binding in the Worker."
+        },
+        "audience": {
+          "type": "string",
+          "description": "The `aud` claim of the OIDC token the binding exchanges. Defaults to the provider's usual audience.",
+          "markdownDescription": "The `aud` claim of the OIDC token the binding exchanges. Defaults to the provider's usual audience."
+        },
+        "provider": {
+          "type": "string",
+          "const": "gcp"
+        },
+        "workload_identity_provider": {
+          "type": "string",
+          "description": "The workload identity pool provider that trusts the Worker.",
+          "markdownDescription": "The workload identity pool provider that trusts the Worker."
+        },
+        "service_account": {
+          "type": "string",
+          "description": "The service account to impersonate. Without it, requests use the federated token directly.",
+          "markdownDescription": "The service account to impersonate. Without it, requests use the federated token directly."
+        },
+        "scopes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "The OAuth scopes of the access token. Defaults to `https://www.googleapis.com/auth/cloud-platform`; required with `subject`.",
+          "markdownDescription": "The OAuth scopes of the access token. Defaults to `https://www.googleapis.com/auth/cloud-platform`; required with `subject`."
+        },
+        "subject": {
+          "type": "string",
+          "description": "The Google Workspace user to act as through domain-wide delegation. Requires `service_account` and `scopes`.",
+          "markdownDescription": "The Google Workspace user to act as through domain-wide delegation. Requires `service_account` and `scopes`."
+        },
+        "target_url": {
+          "type": "string",
+          "description": "The private Cloud Run service URL to call with the service account's ID token, such as `https://orders-123456789012.us-central1.run.app`. Requires `service_account`; excludes `scopes` and `subject`.",
+          "markdownDescription": "The private Cloud Run service URL to call with the service account's ID token, such as `https://orders-123456789012.us-central1.run.app`. Requires `service_account`; excludes `scopes` and `subject`."
+        }
+      },
+      "required": [
+        "binding",
+        "provider",
+        "workload_identity_provider"
+      ],
+      "additionalProperties": false,
+      "description": "Sends requests to Google APIs with a federated, service account, or delegated access token, or to one private Cloud Run service with an ID token.",
+      "markdownDescription": "Sends requests to Google APIs with a federated, service account, or delegated access token, or to one private Cloud Run service with an ID token."
+    },
+    "AnthropicFederatedCredential": {
+      "type": "object",
+      "properties": {
+        "binding": {
+          "type": "string",
+          "description": "The binding name used to refer to the federated credential binding in the Worker.",
+          "markdownDescription": "The binding name used to refer to the federated credential binding in the Worker."
+        },
+        "audience": {
+          "type": "string",
+          "description": "The `aud` claim of the OIDC token the binding exchanges. Defaults to the provider's usual audience.",
+          "markdownDescription": "The `aud` claim of the OIDC token the binding exchanges. Defaults to the provider's usual audience."
+        },
+        "provider": {
+          "type": "string",
+          "const": "anthropic"
+        },
+        "organization_id": {
+          "type": "string",
+          "description": "The Anthropic organization's ID, a UUID.",
+          "markdownDescription": "The Anthropic organization's ID, a UUID."
+        },
+        "federation_rule_id": {
+          "type": "string",
+          "description": "The federation rule that trusts the Worker.",
+          "markdownDescription": "The federation rule that trusts the Worker."
+        },
+        "service_account_id": {
+          "type": "string",
+          "description": "The service account that the rule targets.",
+          "markdownDescription": "The service account that the rule targets."
+        },
+        "workspace_id": {
+          "type": "string",
+          "description": "The workspace to use, required when the rule covers several.",
+          "markdownDescription": "The workspace to use, required when the rule covers several."
+        }
+      },
+      "required": [
+        "binding",
+        "federation_rule_id",
+        "organization_id",
+        "provider"
+      ],
+      "additionalProperties": false,
+      "description": "Sends requests to the Claude API with an access token from a federation rule.",
+      "markdownDescription": "Sends requests to the Claude API with an access token from a federation rule."
+    },
+    "OpenAiFederatedCredential": {
+      "type": "object",
+      "properties": {
+        "binding": {
+          "type": "string",
+          "description": "The binding name used to refer to the federated credential binding in the Worker.",
+          "markdownDescription": "The binding name used to refer to the federated credential binding in the Worker."
+        },
+        "audience": {
+          "type": "string",
+          "description": "The `aud` claim of the OIDC token the binding exchanges. Defaults to the provider's usual audience.",
+          "markdownDescription": "The `aud` claim of the OIDC token the binding exchanges. Defaults to the provider's usual audience."
+        },
+        "provider": {
+          "type": "string",
+          "const": "openai"
+        },
+        "identity_provider_id": {
+          "type": "string",
+          "description": "The OpenAI workload identity provider that trusts the Worker.",
+          "markdownDescription": "The OpenAI workload identity provider that trusts the Worker."
+        },
+        "service_account_id": {
+          "type": "string",
+          "description": "The OpenAI service account to act as.",
+          "markdownDescription": "The OpenAI service account to act as."
+        }
+      },
+      "required": [
+        "binding",
+        "identity_provider_id",
+        "provider",
+        "service_account_id"
+      ],
+      "additionalProperties": false,
+      "description": "Sends requests to the OpenAI API with an access token for a service account.",
+      "markdownDescription": "Sends requests to the OpenAI API with an access token for a service account."
     },
     "RawDevConfig": {
       "type": "object",
