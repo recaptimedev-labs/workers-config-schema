@@ -1701,6 +1701,12 @@
                 "additionalProperties": false,
                 "description": "Simple rate limiting configuration.",
                 "markdownDescription": "Simple rate limiting configuration."
+              },
+              "scope": {
+                "type": "string",
+                "const": "global",
+                "description": "`\"global\"` counts requests across all Cloudflare locations. When omitted, requests are counted per location.",
+                "markdownDescription": "`\"global\"` counts requests across all Cloudflare locations.\nWhen omitted, requests are counted per location."
               }
             },
             "required": [
@@ -3684,6 +3690,12 @@
                 "additionalProperties": false,
                 "description": "Simple rate limiting configuration.",
                 "markdownDescription": "Simple rate limiting configuration."
+              },
+              "scope": {
+                "type": "string",
+                "const": "global",
+                "description": "`\"global\"` counts requests across all Cloudflare locations. When omitted, requests are counted per location.",
+                "markdownDescription": "`\"global\"` counts requests across all Cloudflare locations.\nWhen omitted, requests are counted per location."
               }
             },
             "required": [
@@ -4688,19 +4700,19 @@
       "type": "object",
       "properties": {
         "logpush": {
-          "$ref": "#/definitions/interface-769040647-14884-25557-769040647-0-697092004818536"
+          "$ref": "#/definitions/interface-769040647-14884-25557-769040647-0-698602004818536"
         },
         "observability": {
-          "$ref": "#/definitions/interface-769040647-14884-25557-769040647-0-697092004818536"
+          "$ref": "#/definitions/interface-769040647-14884-25557-769040647-0-698602004818536"
         },
         "limits": {
-          "$ref": "#/definitions/interface-769040647-14884-25557-769040647-0-697092004818536"
+          "$ref": "#/definitions/interface-769040647-14884-25557-769040647-0-698602004818536"
         },
         "placement": {
-          "$ref": "#/definitions/interface-769040647-14884-25557-769040647-0-697092004818536"
+          "$ref": "#/definitions/interface-769040647-14884-25557-769040647-0-698602004818536"
         },
         "cache": {
-          "$ref": "#/definitions/interface-769040647-14884-25557-769040647-0-697092004818536"
+          "$ref": "#/definitions/interface-769040647-14884-25557-769040647-0-698602004818536"
         },
         "define": {
           "type": "object",
@@ -5972,6 +5984,12 @@
                 "additionalProperties": false,
                 "description": "Simple rate limiting configuration.",
                 "markdownDescription": "Simple rate limiting configuration."
+              },
+              "scope": {
+                "type": "string",
+                "const": "global",
+                "description": "`\"global\"` counts requests across all Cloudflare locations. When omitted, requests are counted per location.",
+                "markdownDescription": "`\"global\"` counts requests across all Cloudflare locations.\nWhen omitted, requests are counted per location."
               }
             },
             "required": [
@@ -6176,7 +6194,7 @@
       "description": "Configuration for Worker Previews.\n\nThis defines the settings used when creating Preview deployments. Previews are branches of your Worker's main instance used to test features during feature development outside of production.\n\nThe `previews` block contains any intentionally divergent configuration intended solely for Previews, including:\n- All non-inheritable properties (environment variables and bindings like KV, D1, R2, etc.)\n- Select inheritable properties: `logpush`, `observability`, `limits`, `placement`, `cache`",
       "markdownDescription": "Configuration for Worker Previews.\n\nThis defines the settings used when creating Preview deployments.\nPreviews are branches of your Worker's main instance used to test features\nduring feature development outside of production.\n\nThe `previews` block contains any intentionally divergent configuration intended solely for Previews, including:\n- All non-inheritable properties (environment variables and bindings like KV, D1, R2, etc.)\n- Select inheritable properties: `logpush`, `observability`, `limits`, `placement`, `cache`"
     },
-    "interface-769040647-14884-25557-769040647-0-697092004818536": {
+    "interface-769040647-14884-25557-769040647-0-698602004818536": {
       "type": "object",
       "properties": {
         "name": {
