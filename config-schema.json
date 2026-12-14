@@ -1854,6 +1854,11 @@
                 ],
                 "description": "The JWS algorithm that signs the tokens. Defaults to ES256; use RS256 for verifiers that only accept RS256.",
                 "markdownDescription": "The JWS algorithm that signs the tokens. Defaults to ES256; use RS256 for verifiers that only accept RS256."
+              },
+              "remote": {
+                "type": "boolean",
+                "description": "Whether the binding signs real tokens in local development, through a remote dev session of the deployed Worker. Their subject is `worker:<script tag>:dev`, which a trust policy that matches `worker:<script tag>` exactly refuses. The Worker must already be deployed.",
+                "markdownDescription": "Whether the binding signs real tokens in local development, through a remote dev session of\nthe deployed Worker. Their subject is `worker:<script tag>:dev`, which a trust policy that\nmatches `worker:<script tag>` exactly refuses. The Worker must already be deployed."
               }
             },
             "required": [
@@ -3843,6 +3848,11 @@
                 ],
                 "description": "The JWS algorithm that signs the tokens. Defaults to ES256; use RS256 for verifiers that only accept RS256.",
                 "markdownDescription": "The JWS algorithm that signs the tokens. Defaults to ES256; use RS256 for verifiers that only accept RS256."
+              },
+              "remote": {
+                "type": "boolean",
+                "description": "Whether the binding signs real tokens in local development, through a remote dev session of the deployed Worker. Their subject is `worker:<script tag>:dev`, which a trust policy that matches `worker:<script tag>` exactly refuses. The Worker must already be deployed.",
+                "markdownDescription": "Whether the binding signs real tokens in local development, through a remote dev session of\nthe deployed Worker. Their subject is `worker:<script tag>:dev`, which a trust policy that\nmatches `worker:<script tag>` exactly refuses. The Worker must already be deployed."
               }
             },
             "required": [
@@ -4700,19 +4710,19 @@
       "type": "object",
       "properties": {
         "logpush": {
-          "$ref": "#/definitions/interface-769040647-14884-25557-769040647-0-698602004818536"
+          "$ref": "#/definitions/interface-769040647-14884-25557-769040647-0-705072004818536"
         },
         "observability": {
-          "$ref": "#/definitions/interface-769040647-14884-25557-769040647-0-698602004818536"
+          "$ref": "#/definitions/interface-769040647-14884-25557-769040647-0-705072004818536"
         },
         "limits": {
-          "$ref": "#/definitions/interface-769040647-14884-25557-769040647-0-698602004818536"
+          "$ref": "#/definitions/interface-769040647-14884-25557-769040647-0-705072004818536"
         },
         "placement": {
-          "$ref": "#/definitions/interface-769040647-14884-25557-769040647-0-698602004818536"
+          "$ref": "#/definitions/interface-769040647-14884-25557-769040647-0-705072004818536"
         },
         "cache": {
-          "$ref": "#/definitions/interface-769040647-14884-25557-769040647-0-698602004818536"
+          "$ref": "#/definitions/interface-769040647-14884-25557-769040647-0-705072004818536"
         },
         "define": {
           "type": "object",
@@ -6137,6 +6147,11 @@
                 ],
                 "description": "The JWS algorithm that signs the tokens. Defaults to ES256; use RS256 for verifiers that only accept RS256.",
                 "markdownDescription": "The JWS algorithm that signs the tokens. Defaults to ES256; use RS256 for verifiers that only accept RS256."
+              },
+              "remote": {
+                "type": "boolean",
+                "description": "Whether the binding signs real tokens in local development, through a remote dev session of the deployed Worker. Their subject is `worker:<script tag>:dev`, which a trust policy that matches `worker:<script tag>` exactly refuses. The Worker must already be deployed.",
+                "markdownDescription": "Whether the binding signs real tokens in local development, through a remote dev session of\nthe deployed Worker. Their subject is `worker:<script tag>:dev`, which a trust policy that\nmatches `worker:<script tag>` exactly refuses. The Worker must already be deployed."
               }
             },
             "required": [
@@ -6194,7 +6209,7 @@
       "description": "Configuration for Worker Previews.\n\nThis defines the settings used when creating Preview deployments. Previews are branches of your Worker's main instance used to test features during feature development outside of production.\n\nThe `previews` block contains any intentionally divergent configuration intended solely for Previews, including:\n- All non-inheritable properties (environment variables and bindings like KV, D1, R2, etc.)\n- Select inheritable properties: `logpush`, `observability`, `limits`, `placement`, `cache`",
       "markdownDescription": "Configuration for Worker Previews.\n\nThis defines the settings used when creating Preview deployments.\nPreviews are branches of your Worker's main instance used to test features\nduring feature development outside of production.\n\nThe `previews` block contains any intentionally divergent configuration intended solely for Previews, including:\n- All non-inheritable properties (environment variables and bindings like KV, D1, R2, etc.)\n- Select inheritable properties: `logpush`, `observability`, `limits`, `placement`, `cache`"
     },
-    "interface-769040647-14884-25557-769040647-0-698602004818536": {
+    "interface-769040647-14884-25557-769040647-0-705072004818536": {
       "type": "object",
       "properties": {
         "name": {
@@ -7241,6 +7256,11 @@
           "description": "The `aud` claim of the OIDC token the binding exchanges. Defaults to the provider's usual audience.",
           "markdownDescription": "The `aud` claim of the OIDC token the binding exchanges. Defaults to the provider's usual audience."
         },
+        "remote": {
+          "type": "boolean",
+          "description": "Whether the binding gets real credentials in local development, through a remote dev session of the deployed Worker. It exchanges a token whose subject is `worker:<script tag>:dev`, which a trust policy that matches `worker:<script tag>` exactly refuses. The Worker must already be deployed.",
+          "markdownDescription": "Whether the binding gets real credentials in local development, through a remote dev session of\nthe deployed Worker. It exchanges a token whose subject is `worker:<script tag>:dev`, which a\ntrust policy that matches `worker:<script tag>` exactly refuses. The Worker must already be deployed."
+        },
         "provider": {
           "type": "string",
           "const": "aws"
@@ -7278,6 +7298,11 @@
           "type": "string",
           "description": "The `aud` claim of the OIDC token the binding exchanges. Defaults to the provider's usual audience.",
           "markdownDescription": "The `aud` claim of the OIDC token the binding exchanges. Defaults to the provider's usual audience."
+        },
+        "remote": {
+          "type": "boolean",
+          "description": "Whether the binding gets real credentials in local development, through a remote dev session of the deployed Worker. It exchanges a token whose subject is `worker:<script tag>:dev`, which a trust policy that matches `worker:<script tag>` exactly refuses. The Worker must already be deployed.",
+          "markdownDescription": "Whether the binding gets real credentials in local development, through a remote dev session of\nthe deployed Worker. It exchanges a token whose subject is `worker:<script tag>:dev`, which a\ntrust policy that matches `worker:<script tag>` exactly refuses. The Worker must already be deployed."
         },
         "provider": {
           "type": "string",
@@ -7334,6 +7359,11 @@
           "description": "The `aud` claim of the OIDC token the binding exchanges. Defaults to the provider's usual audience.",
           "markdownDescription": "The `aud` claim of the OIDC token the binding exchanges. Defaults to the provider's usual audience."
         },
+        "remote": {
+          "type": "boolean",
+          "description": "Whether the binding gets real credentials in local development, through a remote dev session of the deployed Worker. It exchanges a token whose subject is `worker:<script tag>:dev`, which a trust policy that matches `worker:<script tag>` exactly refuses. The Worker must already be deployed.",
+          "markdownDescription": "Whether the binding gets real credentials in local development, through a remote dev session of\nthe deployed Worker. It exchanges a token whose subject is `worker:<script tag>:dev`, which a\ntrust policy that matches `worker:<script tag>` exactly refuses. The Worker must already be deployed."
+        },
         "provider": {
           "type": "string",
           "const": "anthropic"
@@ -7381,6 +7411,11 @@
           "type": "string",
           "description": "The `aud` claim of the OIDC token the binding exchanges. Defaults to the provider's usual audience.",
           "markdownDescription": "The `aud` claim of the OIDC token the binding exchanges. Defaults to the provider's usual audience."
+        },
+        "remote": {
+          "type": "boolean",
+          "description": "Whether the binding gets real credentials in local development, through a remote dev session of the deployed Worker. It exchanges a token whose subject is `worker:<script tag>:dev`, which a trust policy that matches `worker:<script tag>` exactly refuses. The Worker must already be deployed.",
+          "markdownDescription": "Whether the binding gets real credentials in local development, through a remote dev session of\nthe deployed Worker. It exchanges a token whose subject is `worker:<script tag>:dev`, which a\ntrust policy that matches `worker:<script tag>` exactly refuses. The Worker must already be deployed."
         },
         "provider": {
           "type": "string",
