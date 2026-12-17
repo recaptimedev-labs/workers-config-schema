@@ -4710,19 +4710,19 @@
       "type": "object",
       "properties": {
         "logpush": {
-          "$ref": "#/definitions/interface-769040647-14884-25557-769040647-0-705072004818536"
+          "$ref": "#/definitions/interface-769040647-17246-27919-769040647-0-728692004818536"
         },
         "observability": {
-          "$ref": "#/definitions/interface-769040647-14884-25557-769040647-0-705072004818536"
+          "$ref": "#/definitions/interface-769040647-17246-27919-769040647-0-728692004818536"
         },
         "limits": {
-          "$ref": "#/definitions/interface-769040647-14884-25557-769040647-0-705072004818536"
+          "$ref": "#/definitions/interface-769040647-17246-27919-769040647-0-728692004818536"
         },
         "placement": {
-          "$ref": "#/definitions/interface-769040647-14884-25557-769040647-0-705072004818536"
+          "$ref": "#/definitions/interface-769040647-17246-27919-769040647-0-728692004818536"
         },
         "cache": {
-          "$ref": "#/definitions/interface-769040647-14884-25557-769040647-0-705072004818536"
+          "$ref": "#/definitions/interface-769040647-17246-27919-769040647-0-728692004818536"
         },
         "define": {
           "type": "object",
@@ -6209,7 +6209,7 @@
       "description": "Configuration for Worker Previews.\n\nThis defines the settings used when creating Preview deployments. Previews are branches of your Worker's main instance used to test features during feature development outside of production.\n\nThe `previews` block contains any intentionally divergent configuration intended solely for Previews, including:\n- All non-inheritable properties (environment variables and bindings like KV, D1, R2, etc.)\n- Select inheritable properties: `logpush`, `observability`, `limits`, `placement`, `cache`",
       "markdownDescription": "Configuration for Worker Previews.\n\nThis defines the settings used when creating Preview deployments.\nPreviews are branches of your Worker's main instance used to test features\nduring feature development outside of production.\n\nThe `previews` block contains any intentionally divergent configuration intended solely for Previews, including:\n- All non-inheritable properties (environment variables and bindings like KV, D1, R2, etc.)\n- Select inheritable properties: `logpush`, `observability`, `limits`, `placement`, `cache`"
     },
-    "interface-769040647-14884-25557-769040647-0-705072004818536": {
+    "interface-769040647-17246-27919-769040647-0-728692004818536": {
       "type": "object",
       "properties": {
         "name": {
@@ -7027,6 +7027,14 @@
               },
               "description": "Variables available to the image only while it is being built.",
               "markdownDescription": "Variables available to the image only while it is being built."
+            },
+            "jurisdictions": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/DurableObjectContainerImageJurisdiction"
+              },
+              "description": "Jurisdictions whose managed registries Wrangler pushes this image to: `eu` uses `eu.registry.cloudflare.com`, `fedramp` uses the FedRAMP Moderate registry, `frm.registry.cloudflare.com`, `retail` uses `registry.cloudflare.com`, and `us` uses `us.registry.cloudflare.com`. Without `jurisdictions`, the default managed registry is used.\n\nAn image in one registry runs from its full reference. An image in several registries runs from a reference without a registry host, which each Container pulls from the registry of its own jurisdiction, with no fallback to the retail registry. `eu` and `us` Containers can also run an image that is only in the retail registry, such as one without `jurisdictions`, but take no snapshots while doing so. Not supported in the FedRAMP High compliance region, which has a single registry.",
+              "markdownDescription": "Jurisdictions whose managed registries Wrangler pushes this image to:\n`eu` uses `eu.registry.cloudflare.com`, `fedramp` uses the FedRAMP\nModerate registry, `frm.registry.cloudflare.com`, `retail` uses\n`registry.cloudflare.com`, and `us` uses `us.registry.cloudflare.com`.\nWithout `jurisdictions`, the default managed registry is used.\n\nAn image in one registry runs from its full reference. An image in\nseveral registries runs from a reference without a registry host,\nwhich each Container pulls from the registry of its own jurisdiction,\nwith no fallback to the retail registry. `eu` and `us` Containers can\nalso run an image that is only in the retail registry, such as one\nwithout `jurisdictions`, but take no snapshots while doing so.\nNot supported in the FedRAMP High compliance region, which has a\nsingle registry."
             }
           },
           "required": [
@@ -7039,8 +7047,16 @@
           "properties": {
             "image": {
               "type": "string",
-              "description": "Digest-pinned image in the account's managed registry.",
-              "markdownDescription": "Digest-pinned image in the account's managed registry."
+              "description": "Digest-pinned image, either in one of the managed registries of the image's `jurisdictions` (the default managed registry without them), or without a registry host: `<account-id>/<repository>@sha256:<digest>`.",
+              "markdownDescription": "Digest-pinned image, either in one of the managed registries of the\nimage's `jurisdictions` (the default managed registry without them),\nor without a registry host:\n`<account-id>/<repository>@sha256:<digest>`."
+            },
+            "jurisdictions": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/DurableObjectContainerImageJurisdiction"
+              },
+              "description": "Jurisdictions whose managed registries store this image: `eu` uses `eu.registry.cloudflare.com`, `fedramp` uses the FedRAMP Moderate registry, `frm.registry.cloudflare.com`, `retail` uses `registry.cloudflare.com`, and `us` uses `us.registry.cloudflare.com`.\n\nAn image in one registry runs from its full reference. An image in several registries runs from a reference without a registry host, which each Container pulls from the registry of its own jurisdiction, with no fallback to the retail registry. `eu` and `us` Containers can also run an image that is only in the retail registry, such as one without `jurisdictions`, but take no snapshots while doing so. Not supported in the FedRAMP High compliance region, which has a single registry.",
+              "markdownDescription": "Jurisdictions whose managed registries store this image: `eu` uses\n`eu.registry.cloudflare.com`, `fedramp` uses the FedRAMP Moderate\nregistry, `frm.registry.cloudflare.com`, `retail` uses\n`registry.cloudflare.com`, and `us` uses `us.registry.cloudflare.com`.\n\nAn image in one registry runs from its full reference. An image in\nseveral registries runs from a reference without a registry host,\nwhich each Container pulls from the registry of its own jurisdiction,\nwith no fallback to the retail registry. `eu` and `us` Containers can\nalso run an image that is only in the retail registry, such as one\nwithout `jurisdictions`, but take no snapshots while doing so.\nNot supported in the FedRAMP High compliance region, which has a\nsingle registry."
             }
           },
           "required": [
@@ -7051,6 +7067,15 @@
       ],
       "description": "An image Wrangler prepares for a Durable Object-managed container.",
       "markdownDescription": "An image Wrangler prepares for a Durable Object-managed container."
+    },
+    "DurableObjectContainerImageJurisdiction": {
+      "type": "string",
+      "enum": [
+        "eu",
+        "fedramp",
+        "retail",
+        "us"
+      ]
     },
     "ContainerObservability": {
       "type": "object",
